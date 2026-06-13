@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CIRCUIT BREAKER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="960" height="600"></canvas>
+
+    <!-- TOUCH CONTROLS (mobile / touch screens) -->
+    <div id="touch" class="touch-controls" aria-hidden="true">
+      <div class="dpad">
+        <button class="tbtn t-up" data-key="w" aria-label="Jump">&#9650;</button>
+        <button class="tbtn t-left" data-key="a" aria-label="Move left">&#9664;</button>
+        <button class="tbtn t-right" data-key="d" aria-label="Move right">&#9654;</button>
+        <button class="tbtn t-down" data-key="s" aria-label="Block">&#9660;</button>
+      </div>
+      <button class="tbtn punch" data-key="p" aria-label="Punch">PUNCH</button>
+    </div>
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="overlay">
+      <div class="panel">
+        <div class="logo">
+          <span class="logo-glitch" data-text="CIRCUIT">CIRCUIT</span>
+          <span class="logo-accent">BREAKER</span>
+        </div>
+        <p class="tagline">A rogue unit climbs the tower. Scrap every red bot on the way up.</p>
+        <div class="controls-grid">
+          <div class="ctrl"><kbd>W</kbd><span>Jump</span></div>
+          <div class="ctrl"><kbd>A</kbd><span>Left</span></div>
+          <div class="ctrl"><kbd>D</kbd><span>Right</span></div>
+          <div class="ctrl"><kbd>S</kbd><span>Block</span></div>
+          <div class="ctrl"><kbd>P</kbd><span>Punch</span></div>
+        </div>
+        <p class="hint">Land 5 punches to break a red bot. Hold <b>S</b> to block their strikes. Don't fall.</p>
+        <button id="startBtn" class="btn">INITIALIZE ▸</button>
+      </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="overScreen" class="overlay hidden">
+      <div class="panel">
+        <div class="result-title result-fail">SYSTEM DOWN</div>
+        <p class="result-sub" id="overSub">You were scrapped before reaching the top.</p>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num" id="overScore">0</span><span class="stat-lbl">SCORE</span></div>
+          <div class="stat"><span class="stat-num" id="overKills">0</span><span class="stat-lbl">BREAKERS</span></div>
+        </div>
+        <button id="retryBtn" class="btn">REBOOT ▸</button>
+      </div>
+    </div>
+
+    <!-- WIN -->
+    <div id="winScreen" class="overlay hidden">
+      <div class="panel">
+        <div class="result-title result-win">TOWER CLEARED</div>
+        <p class="result-sub">Every red unit is scrap. The tower is yours.</p>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num" id="winScore">0</span><span class="stat-lbl">SCORE</span></div>
+          <div class="stat"><span class="stat-num" id="winCombo">0</span><span class="stat-lbl">BEST COMBO</span></div>
+        </div>
+        <button id="winBtn" class="btn">RUN AGAIN ▸</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
